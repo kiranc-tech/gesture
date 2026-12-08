@@ -1,0 +1,511 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --brand-ink: #202a24;
+  --brand-muted: #626b64;
+  --brand-paper: #faf9f6;
+  --brand-surface: #fff;
+  --brand-line: #e3e1da;
+  --brand-accent: #a64b34;
+  --brand-accent-dark: #843a29;
+  --brand-forest: #263d31;
+  --brand-focus: #a64b34;
+  color: var(--brand-ink);
+  background: var(--brand-paper);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  color: var(--brand-ink);
+  background: var(--brand-paper);
+}
+
+:where(.wi-app, .wi-compare-page, .wi-auth-page, .wi-info-page, .wi-details-page, .wi-memories-page, .wa-shell, .wa-login)
+  :is(h1, h2, h3, h4) {
+  font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand-focus);
+  outline-color: color-mix(in srgb, var(--brand-focus) 58%, white);
+  outline-offset: 3px;
+}
+
+.wi-app,
+.wi-compare-page,
+.wi-auth-page,
+.wi-detail-state,
+.wi-not-found {
+  color: var(--brand-ink);
+  background: var(--brand-paper);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.wi-brand-mark,
+.wi-trust-mark,
+.wa-mark {
+  display: none !important;
+}
+
+.wi-brand,
+.wa-side-brand {
+  gap: 0;
+  color: var(--brand-ink);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.wi-brand-accent,
+.wa-side-brand > span:last-child > span {
+  color: var(--brand-accent);
+}
+
+.wi-brand small,
+.wa-side-brand small {
+  display: none;
+}
+
+.wi-nav,
+.wi-dashboard-head {
+  min-height: 76px;
+  height: auto;
+  border-bottom: 1px solid var(--brand-line);
+  background: var(--brand-paper);
+}
+
+.wi-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.wi-nav nav {
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 32px);
+  color: #414a43;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.wi-nav nav a:hover,
+.wi-footer a:hover {
+  color: var(--brand-accent);
+}
+
+.wi-nav-cta,
+.wi-primary-button,
+.wi-submit,
+.wi-book-button,
+.wi-search a,
+.wa-primary {
+  border: 1px solid var(--brand-accent);
+  border-radius: 4px;
+  background: var(--brand-accent);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.wi-nav-cta:hover,
+.wi-primary-button:hover,
+.wi-submit:hover,
+.wi-book-button:hover,
+.wi-search a:hover,
+.wa-primary:hover {
+  border-color: var(--brand-accent-dark);
+  background: var(--brand-accent-dark);
+  color: #fff;
+}
+
+.wi-hero {
+  background-color: var(--brand-forest);
+}
+
+.wi-hero h1,
+.wi-intro h2,
+.wi-section-head h2,
+.wi-band-copy h2,
+.wi-how h2,
+.wi-reviews h2,
+.wi-newsletter h2,
+.wi-trip-card h3,
+.wi-info-hero h1,
+.wi-detail-hero h1,
+.wi-auth-card h1,
+.wi-dashboard-intro h1,
+.wi-memories-hero h1,
+.wi-memory-detail h2,
+.wi-compare-card h2,
+.wi-not-found h1,
+.wa-topbar h1,
+.wa-welcome h2,
+.wa-stat strong,
+.wa-empty h3 {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.wi-hero h1 {
+  font-size: clamp(48px, 6.2vw, 78px);
+  line-height: 1.02;
+}
+
+.wi-hero h1 em,
+.wi-intro h2 em,
+.wi-section-head h2 em,
+.wi-band-copy h2 em,
+.wi-how h2 em,
+.wi-reviews h2 em,
+.wi-newsletter h2 em {
+  color: #e3b27e;
+  font-style: normal;
+  font-weight: inherit;
+}
+
+.wi-intro h2,
+.wi-section-head h2,
+.wi-how h2,
+.wi-band-copy h2,
+.wi-reviews h2,
+.wi-newsletter h2 {
+  color: var(--brand-ink);
+}
+
+.wi-band-copy h2,
+.wi-reviews h2 {
+  color: #fff;
+}
+
+.wi-eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+.wi-eyebrow-dark {
+  color: #6f574d;
+}
+
+.wi-trip-card {
+  border: 1px solid var(--brand-line);
+  border-radius: 6px;
+  background: var(--brand-surface);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.wi-trip-card:hover {
+  box-shadow: 0 8px 22px #202a2412;
+  transform: translateY(-2px);
+}
+
+.wi-trip-card h3 {
+  color: var(--brand-ink);
+  font-size: 21px;
+  letter-spacing: -0.035em;
+}
+
+.wi-trip-card > p,
+.wi-intro > p,
+.wi-steps p,
+.wi-info-card p,
+.wi-info-copy p {
+  color: var(--brand-muted);
+}
+
+.wi-trip-meta,
+.wi-trip-bottom small {
+  color: #69736a;
+}
+
+.wi-trip-bottom strong {
+  color: var(--brand-ink);
+}
+
+.wi-trip-bottom button,
+.wi-text-link,
+.wi-explore-button,
+.wi-info-card strong {
+  color: var(--brand-accent);
+}
+
+.wi-trip-image,
+.wi-curated-grid article,
+.wi-compare-card,
+.wi-info-card,
+.wi-dashboard-panel,
+.wi-auth-card,
+.wi-contact-form,
+.wi-review-form,
+.wi-modal {
+  border-color: var(--brand-line);
+  border-radius: 6px;
+}
+
+.wi-filters button {
+  border-color: #d7d4cb;
+  border-radius: 4px;
+  background: #fff;
+  color: #464d47;
+  font-weight: 500;
+}
+
+.wi-filters button.active,
+.wi-filters button:hover {
+  border-color: var(--brand-forest);
+  background: var(--brand-forest);
+  color: #fff;
+}
+
+.wi-experience-band {
+  background: var(--brand-forest);
+}
+
+.wi-reviews {
+  background: #303e35;
+}
+
+.wi-newsletter {
+  background: #f0eee7;
+}
+
+.wi-info-hero {
+  background-color: var(--brand-forest);
+}
+
+.wi-info-card,
+.wi-compare-card,
+.wi-dashboard-panel,
+.wi-auth-card,
+.wi-review-form,
+.wi-modal {
+  background: var(--brand-surface);
+  box-shadow: 0 3px 14px #202a2409;
+}
+
+.wi-info-card span,
+.wi-compare-card .wi-eyebrow,
+.wi-memory-list button.active,
+.wi-memory-pin.active {
+  color: var(--brand-accent);
+}
+
+.wi-info-card h2,
+.wi-compare-card h2,
+.wi-detail-section h2 {
+  color: var(--brand-ink);
+}
+
+.wi-compare-page,
+.wi-auth-page,
+.wi-memories-page {
+  background: var(--brand-paper);
+}
+
+.wi-auth-card {
+  border: 1px solid var(--brand-line);
+  box-shadow: 0 10px 36px #202a240c;
+}
+
+.wi-auth-card h1,
+.wi-dashboard-intro h1,
+.wi-memories-hero h1 {
+  color: var(--brand-ink);
+}
+
+.wi-auth-card input,
+.wi-auth-card select,
+.wi-auth-card textarea,
+.wi-contact-form input,
+.wi-contact-form textarea,
+.wi-review-form input,
+.wi-review-form select,
+.wi-review-form textarea,
+.wi-modal input,
+.wa-login-card input,
+.wa-package-form input,
+.wa-package-form select,
+.wa-package-form textarea {
+  border-color: #c9c8c0 !important;
+  border-radius: 4px;
+  color: var(--brand-ink) !important;
+}
+
+.wi-auth-card input:focus,
+.wi-auth-card select:focus,
+.wi-auth-card textarea:focus,
+.wi-contact-form input:focus,
+.wi-contact-form textarea:focus {
+  border-color: var(--brand-accent) !important;
+  box-shadow: 0 0 0 3px #a64b3418;
+}
+
+.wi-auth-switch a,
+.wi-text-button,
+.wi-whatsapp-cta {
+  color: var(--brand-accent);
+}
+
+.wi-not-found {
+  min-height: 100vh;
+}
+
+.wi-not-found-code {
+  color: var(--brand-accent);
+}
+
+.wa-shell {
+  --wa-blue: #a64b34;
+  --wa-blue-dark: #843a29;
+  --wa-yellow: #dfb17a;
+  --wa-ink: #202a24;
+  --wa-muted: #626b64;
+  --wa-line: #e3e1da;
+  --wa-surface: #fff;
+  background: #f4f3ef;
+  color: var(--brand-ink);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.wa-sidebar {
+  background: #263d31;
+  color: #f8f7f2;
+}
+
+.wa-side-brand > span:last-child > span {
+  color: #e3b27e;
+}
+
+.wa-side-nav button {
+  border-radius: 4px;
+}
+
+.wa-side-nav button.selected,
+.wa-side-nav button:hover {
+  color: #263d31;
+}
+
+.wa-main,
+.wa-sidebar,
+.wa-login {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.wa-login {
+  background: var(--brand-paper);
+  color: var(--brand-ink);
+}
+
+.wa-login-card {
+  border: 1px solid var(--brand-line);
+  border-radius: 6px;
+  box-shadow: 0 10px 36px #202a240c;
+}
+
+.wa-login-card h1,
+.wa-topbar h1 {
+  color: var(--brand-ink);
+}
+
+.wa-back,
+.wa-side-nav button .wa-nav-icon,
+.wa-side-nav button.selected .wa-nav-icon,
+.wa-side-nav button:hover .wa-nav-icon,
+.wa-top-actions a,
+.wa-top-actions button,
+.wa-panel-head > button,
+.wa-link-button,
+.wa-inbox-item > a,
+.wa-type-label {
+  color: var(--brand-accent) !important;
+}
+
+.wa-side-nav button.selected .wa-nav-icon,
+.wa-side-nav button:hover .wa-nav-icon {
+  color: var(--brand-accent) !important;
+}
+
+.wa-side-nav button b,
+.wa-avatar {
+  background: #e3b27e;
+  color: #263d31;
+}
+
+.wa-stat,
+.wa-panel {
+  border-color: var(--brand-line);
+  border-radius: 6px;
+  box-shadow: 0 3px 14px #202a2408;
+}
+
+.wa-topbar h1,
+.wa-stat strong,
+.wa-panel-head h3,
+.wa-table-wrap td strong,
+.wa-managed-copy strong {
+  color: var(--brand-ink);
+}
+
+.wa-primary {
+  background: var(--brand-accent);
+}
+
+.wa-primary:hover {
+  background: var(--brand-accent-dark);
+}
+
+@media (max-width: 760px) {
+  .wi-nav {
+    min-height: 70px;
+  }
+
+  .wi-nav nav {
+    background: var(--brand-paper);
+  }
+
+  .wi-brand {
+    font-size: 19px;
+  }
+
+  .wi-hero h1 {
+    font-size: clamp(44px, 11vw, 60px);
+  }
+
+  .wi-auth-card {
+    box-shadow: 0 6px 24px #202a240a;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

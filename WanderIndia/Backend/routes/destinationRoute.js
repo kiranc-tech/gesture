@@ -1,0 +1,1 @@
+const express=require('express');const Destination=require('../models/Destination');const router=express.Router();router.get('/',async(req,res)=>{try{res.json(await Destination.find({active:true}).sort({featured:-1,createdAt:-1}).lean());}catch(e){res.status(500).json({message:'Could not load destinations.'});}});module.exports=router;

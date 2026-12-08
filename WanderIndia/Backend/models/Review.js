@@ -1,0 +1,3 @@
+const mongoose = require('mongoose');
+const reviewSchema = new mongoose.Schema({name:{type:String,required:true,trim:true},email:{type:String,required:true,lowercase:true,trim:true},destination:{type:String,required:true},rating:{type:Number,required:true,min:1,max:5},comment:{type:String,required:true,trim:true,maxlength:1500},bookingId:{type:mongoose.Schema.Types.ObjectId,ref:'Booking',default:null},verifiedBooking:{type:Boolean,default:false},status:{type:String,enum:['pending','approved','rejected'],default:'pending'}},{timestamps:true});
+module.exports=mongoose.model('Review',reviewSchema);
