@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import "../styles/Contact.css";
 import axios from 'axios';
+import { API_BASE_URL } from '../config/api.js';
 import HeaderContact from '../Components/headerContact';
 
 function ContactPage() {
@@ -28,7 +29,7 @@ function ContactPage() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      const response = await axios.post('http://localhost:4000/api/contact', {
+      const response = await axios.post(`${API_BASE_URL}/contact`, {
         name,
         email,
         message,

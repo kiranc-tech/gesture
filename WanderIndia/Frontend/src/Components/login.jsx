@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { API_BASE_URL } from '../config/api.js';
 import '../styles/login.css';
 import HeaderLogin from './headerLogin';
 
@@ -17,7 +18,7 @@ const LoginForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:4000/api/register/login', loginData);
+      const response = await axios.post(`${API_BASE_URL}/register/login`, loginData);
       if (response.status === 200) {
         localStorage.setItem('token', response.data.token); // Store the token here
         alert('Login successful!');

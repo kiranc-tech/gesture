@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link, useParams } from 'react-router-dom';
 import { fallbackMedia } from '../data/mediaRegistry';
+import { API_BASE_URL as API } from '../config/api.js';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 const copy = {
   destinations: ['Destinations worth taking your time for', 'Explore India through landscapes, living traditions and places with a point of view.', 'From Himalayan valleys to tropical coastlines, every route is shaped around how you want to travel.'],
   experiences: ['Travel by feeling', 'Not every traveller wants the same India. Choose a pace, a mood and a story that feels like yours.', 'Build your days around food, culture, nature, adventure or simply more room to breathe.'],

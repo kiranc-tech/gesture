@@ -1,8 +1,9 @@
 // axios-instance.jsx
 import axios from 'axios';
+import { API_BASE_URL } from '../config/api.js';
 
 const instance = axios.create({
-  baseURL: 'http://localhost:4000/api',
+  baseURL: API_BASE_URL,
   timeout: 10000,
 });
 

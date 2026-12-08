@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: wanderindia-demo-api
+    runtime: node
+    branch: master
+    rootDir: WanderIndia/Backend
+    region: singapore
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://wanderindia-demo-web.onrender.com
+      - key: PAYMENT_RETURN_URL
+        value: https://wanderindia-demo-web.onrender.com
+      - key: UPI_GATEWAY_ENVIRONMENT
+        value: sandbox
+
+  - type: web
+    name: wanderindia-demo-web
+    runtime: static
+    branch: master
+    rootDir: WanderIndia/Frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: wanderindia-demo-api
+          envVarKey: RENDER_EXTERNAL_URL
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

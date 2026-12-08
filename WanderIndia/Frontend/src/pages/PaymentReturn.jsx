@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
-
-const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+import { API_BASE_URL as API } from '../config/api.js';
 
 export default function PaymentReturn() {
   const [params] = useSearchParams();

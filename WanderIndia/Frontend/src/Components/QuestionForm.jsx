@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import '../styles/QuestionForm.css'; // Import CSS for styling
 import axios from 'axios';
+import { API_BASE_URL } from '../config/api.js';
 
 const QuestionForm = () => {
   const [name, setName] = useState('');
@@ -31,7 +32,7 @@ const QuestionForm = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      const response = await axios.post('http://localhost:4000/api/questions', {
+      const response = await axios.post(`${API_BASE_URL}/questions`, {
         name,
         email,
         phone,

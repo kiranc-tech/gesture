@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-
-const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+import { API_BASE_URL as API } from '../config/api.js';
 
 export default function CustomerLogin() {
   const [form, setForm] = useState({ email: '', password: '' });

@@ -50,7 +50,7 @@ const BookingForm = () => {
 
   const checkRegistration = async (email) => {
     try {
-      const response = await axios.post('http://localhost:4000/api/register/check', { email });
+      const response = await axios.post('/register/check', { email });
       if (response.data.registered) {
         setDiscount(response.data.discount);
       } else {
@@ -115,7 +115,7 @@ const BookingForm = () => {
         currency,
         tx_ref,
       });
-      const bookingResponse = await axios.post('http://localhost:4000/api/bookings', {
+      const bookingResponse = await axios.post('/bookings', {
         first_name,
         last_name,
         email,
@@ -133,7 +133,7 @@ const BookingForm = () => {
         // Initialize payment with Chapa
         const paymentData = { amount, currency, email, first_name, last_name, tx_ref };
         console.log('Initializing payment with Chapa:', paymentData);
-        const paymentResponse = await axios.post('http://localhost:4000/api/create-payment', paymentData);
+        const paymentResponse = await axios.post('/create-payment', paymentData);
 
         if (paymentResponse.data && paymentResponse.data.data && paymentResponse.data.data.checkout_url) {
           window.location.href = paymentResponse.data.data.checkout_url; // Redirect to Chapa's checkout page

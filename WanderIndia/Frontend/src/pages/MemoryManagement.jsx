@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { API_BASE_URL as API } from '../config/api.js';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 const empty = { title: '', destination: '', tripStart: '', tripEnd: '', description: '', experience: '', sourceNote: '', media: '[]', stops: '[]' };
 
 export default function MemoryManagement({ data, auth, act, deleteItem }) {

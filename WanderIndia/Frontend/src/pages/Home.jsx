@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '../config/api.js';
 import { Link } from 'react-router-dom';
 import Header from '../Components/Header';
 import StarRating from '../Components/starRating.jsx'
@@ -46,7 +47,7 @@ const HomePage = () => {
     // Fetch initial subscriber count when the component mounts
     const fetchSubscriberCount = async () => {
       try {
-        const response = await axios.get('http://localhost:4000/api/subscribers/count');
+        const response = await axios.get(`${API_BASE_URL}/subscribers/count`);
         setSubscriberCount(response.data.count);
       } catch (err) {
         console.error('Failed to fetch subscriber count', err);

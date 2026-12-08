@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
+import { API_BASE_URL as API } from '../config/api.js';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 const fields = [['fullName', 'Full name'], ['email', 'Email'], ['phone', 'Phone'], ['nationality', 'Nationality'], ['passport', 'Passport number'], ['dob', 'Date of birth'], ['country', 'Country'], ['address', 'Address'], ['zip', 'ZIP code'], ['city', 'City'], ['emergencyContact', 'Emergency contact'], ['emergencyPhone', 'Emergency phone']];
 const initial = fields.reduce((result, [name]) => ({ ...result, [name]: '' }), { gender: '', password: '', allergies: '' });
 

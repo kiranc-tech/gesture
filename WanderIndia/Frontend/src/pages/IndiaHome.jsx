@@ -3,8 +3,8 @@ import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
 import { fallbackMedia, fallbackMediaByRegion } from '../data/mediaRegistry';
 import DestinationVideo from '../Components/DestinationVideo.jsx';
+import { API_BASE_URL as API } from '../config/api.js';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 const money = n => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);
 const compareKey = 'wi_compare_packages';
 

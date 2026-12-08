@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
+import { API_BASE_URL as API } from '../config/api.js';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 const formatDate = value => new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
 function MemoryMap({ memory, selectedStop, setSelectedStop }) {

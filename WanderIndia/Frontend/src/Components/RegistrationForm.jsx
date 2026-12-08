@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import HeaderRegistration from './headerRegister.jsx';
 import '../styles/RegistrationForm.css';
 import axios from 'axios';
+import { API_BASE_URL } from '../config/api.js';
 
 const RegistrationForm = () => {
   const [formData, setFormData] = useState({
@@ -32,7 +33,7 @@ const RegistrationForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:4000/api/register/registration', formData);
+      const response = await axios.post(`${API_BASE_URL}/register/registration`, formData);
       console.log(response.data);
       if (response.status === 201) {
         alert('Registration successful!');
