@@ -32,6 +32,7 @@ export default BookingPage;
 // import React, { useState, useEffect } from 'react';
 // import  {Link} from 'react-router-dom'
 // import axios from 'axios';
+// import { API_BASE_URL } from '../config/api.js';
 // import BookingHeader from '../Components/headerBooking.jsx';
 // import { loadStripe } from '@stripe/stripe-js';
 // import '../styles/BookingPage.css';
@@ -84,7 +85,7 @@ export default BookingPage;
 
 //     const checkRegistration = async (email) => {
 //         try {
-//             const response = await axios.post('http://localhost:4000/api/register/check', { email });
+//             const response = await axios.post(`${API_BASE_URL}/register/check`, { email });
 //             if (response.data.registered) {
 //                 setDiscount(response.data.discount);
 //             } else {
@@ -151,7 +152,7 @@ export default BookingPage;
 //         const paymentData = { name, email, date, tickets, destination, totalAmount };
 
 //         try {
-//             const response = await axios.post('http://localhost:4000/api/bookings', paymentData);
+//             const response = await axios.post(`${API_BASE_URL}/bookings`, paymentData);
 //             const clientSecret = response.data.clientSecret;
 
 //             const result = await stripe.confirmCardPayment(clientSecret, {
