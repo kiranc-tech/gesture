@@ -9,6 +9,7 @@ const TourPackage = require('../models/TourPackage');
 const { requireCustomer } = require('../middleware/customerAuth');
 const { createGatewayOrder, getGatewayConfiguration, getWebhookSecret, verifyWebhookSignature } = require('../services/paymentGateway');
 const { getPaymentStateChange, validatePaymentEvent } = require('../services/paymentState');
+const { getDemoPaymentUpdate } = require('../services/demoPayment');
 
 const router = express.Router();
 
@@ -140,11 +141,14 @@ router.post('/', requireCustomer, async (req, res) => {
       !mongoose.isValidObjectId(packageId)) {
     return res.status(400).json({ message: 'Please provide a valid package, travel date and traveller count.' });
   }
+  const demoMode = process.env.PAYMENT_MODE === 'demo';
   let gateway;
-  try {
-    gateway = getGatewayConfiguration();
-  } catch (error) {
-    return res.status(503).json({ message: 'Online payment is not configured yet. Please try again later.' });
+  if (!demoMode) {
+    try {
+      gateway = getGatewayConfiguration();
+    } catch (error) {
+      return res.status(503).json({ message: 'Online payment is not configured yet. Please try again later.' });
+    }
   }
   try {
     const [customer, packageItem] = await Promise.all([
@@ -172,8 +176,18 @@ router.post('/', requireCustomer, async (req, res) => {
       paymentStatus: 'Pending',
       bookingStatus: 'Pending',
       bookingSource: 'online',
-      gatewayEnvironment: gateway.mode
+      gatewayEnvironment: demoMode ? 'demo' : gateway.mode
     });
+
+    if (demoMode) {
+      return res.status(201).json({
+        message: 'Demo booking created. No money has been charged.',
+        bookingId: booking._id,
+        checkoutUrl: `/payment/return?demo=1&tx_ref=${encodeURIComponent(booking.tx_ref)}`,
+        amount: booking.amount,
+        currency: booking.currency
+      });
+    }
 
     try {
       const order = await createGatewayOrder(booking);
@@ -204,12 +218,50 @@ router.post('/', requireCustomer, async (req, res) => {
   }
 });
 
+router.post('/demo-payments/:txRef', requireCustomer, async (req, res) => {
+  if (process.env.PAYMENT_MODE !== 'demo') {
+    return res.status(404).json({ message: 'Demo payments are disabled.' });
+  }
+  try {
+    const booking = await Booking.findOne({
+      tx_ref: req.params.txRef,
+      customerId: req.customer.sub
+    });
+    if (!booking) return res.status(404).json({ message: 'Booking was not found.' });
+
+    let update;
+    try {
+      update = getDemoPaymentUpdate(booking);
+    } catch (error) {
+      return res.status(409).json({ message: error.message });
+    }
+    if (update) {
+      Object.assign(booking, update);
+      await booking.save();
+    }
+    res.json({
+      message: 'Demo payment confirmed. No money was charged.',
+      paymentStatus: booking.paymentStatus,
+      bookingStatus: booking.bookingStatus,
+      amount: booking.amount,
+      currency: booking.currency,
+      destination: booking.destination,
+      tx_ref: booking.tx_ref,
+      tickets: booking.tickets,
+      date: booking.date
+    });
+  } catch (error) {
+    console.error('Demo payment confirmation failed:', error.message);
+    res.status(500).json({ message: 'Could not confirm demo payment.' });
+  }
+});
+
 router.get('/payment-status/:txRef', requireCustomer, async (req, res) => {
   const txRef = String(req.params.txRef || '');
   if (!txRef.startsWith('WI-')) return res.status(400).json({ message: 'Invalid booking reference.' });
   try {
     const booking = await Booking.findOne({ tx_ref: txRef, customerId: req.customer.sub })
-      .select('paymentStatus bookingStatus amount currency destination tx_ref');
+      .select('paymentStatus bookingStatus amount currency destination tx_ref tickets date gatewayEnvironment');
     if (!booking) return res.status(404).json({ message: 'Booking was not found.' });
     res.json({
       paymentStatus: booking.paymentStatus,
@@ -217,7 +269,10 @@ router.get('/payment-status/:txRef', requireCustomer, async (req, res) => {
       amount: booking.amount,
       currency: booking.currency,
       destination: booking.destination,
-      tx_ref: booking.tx_ref
+      tx_ref: booking.tx_ref,
+      tickets: booking.tickets,
+      date: booking.date,
+      gatewayEnvironment: booking.gatewayEnvironment
     });
   } catch (error) {
     console.error('Payment status lookup error:', error.message);

@@ -13,11 +13,11 @@ const bookingSchema = new mongoose.Schema({
   currency: { type: String, default: 'INR' },
   tx_ref: { type: String, required: true, unique: true },
   bookingSource: { type: String, enum: ['online', 'walk-in', 'admin'], default: 'online' },
-  paymentStatus: { type: String, enum: ['Pending', 'Processing', 'Paid', 'Failed', 'Expired', 'Cancelled', 'Confirmed', 'Completed'], default: 'Pending' },
+  paymentStatus: { type: String, enum: ['Pending', 'Processing', 'Paid', 'Failed', 'Expired', 'Cancelled', 'Confirmed', 'Completed', 'Demo'], default: 'Pending' },
   bookingStatus: { type: String, enum: ['Pending', 'Confirmed', 'Completed', 'Cancelled'], default: 'Pending' },
   gatewayOrderId: { type: String, default: '', index: true },
   checkoutUrl: { type: String, default: '' },
-  gatewayEnvironment: { type: String, enum: ['sandbox', 'live'], default: 'sandbox' },
+  gatewayEnvironment: { type: String, enum: ['sandbox', 'live', 'demo'], default: 'sandbox' },
   gatewayEventSequence: { type: Number, default: 0 },
   paidGatewayEventId: { type: String, default: '' }
 }, { timestamps: true });

@@ -31,6 +31,10 @@ The gateway documentation lists PHP 8.2+, Laravel 12, and MySQL 8 or a supported
 
 5. Restart the backend and test sandbox checkout, success, failure, expiry, duplicate webhooks, and the customer dashboard. Sandbox orders are simulations, not real bank payments.
 
+## Demo payment mode
+
+For a gateway-free booking walkthrough, set `PAYMENT_MODE=demo` in the backend environment and restart/redeploy the backend. Customers can complete a simulated checkout without entering payment details; no gateway request is made and no money is collected. The booking is saved with payment status `Demo`, booking status `Confirmed`, and `amountPaid` set to zero. Demo bookings are excluded from paid-booking and revenue totals. Remove this setting and configure the gateway before enabling real checkout.
+
 ## How the integration behaves
 
 - The backend calculates the INR total from the published package price and traveller count, creates a pending booking, and sends `POST /api/v1/orders`.
